@@ -1,0 +1,29 @@
+interface vlan 11
+ name Gite1
+!
+interface vlan 22
+ name Gite2
+!
+interface vlan 99
+ name Administrateur
+!
+interface FastEthernet1
+ switchport access vlan 11
+!
+interface FastEthernet2
+ switchport access vlan 11
+!
+interface FastEthernet3
+ switchport access vlan 99
+!
+interface FastEthernet4
+ switchport access vlan 99
+!
+interface FastEthernet5
+ switchport access vlan 22
+!
+interface FastEthernet6
+ switchport access vlan 22
+!
+interface FastEthernet8
+ switchport mode trunk

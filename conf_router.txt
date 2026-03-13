@@ -1,0 +1,113 @@
+en
+conf t
+hostname Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+!
+ip dhcp excluded-address 192.168.11.14
+ip dhcp excluded-address 192.168.22.14
+ip dhcp excluded-address 192.168.99.14
+!
+ip dhcp pool Gite1
+ network 192.168.11.0 255.255.255.240
+ default-router 192.168.11.14
+ dns-server 8.8.8.8
+!
+ip dhcp pool Gite2
+ network 192.168.22.0 255.255.255.240
+ default-router 192.168.22.14
+ dns-server 8.8.8.8
+!
+ip dhcp pool Administrateur
+ network 192.168.99.0 255.255.255.240
+ default-router 192.168.99.14
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+no ipv6 cef
+multilink bundle-name authenticated
+!
+!
+!
+license udi pid C921-4P sn PSZ262219RM
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0
+ no ip address
+!
+interface GigabitEthernet1
+ no ip address
+!
+interface GigabitEthernet2
+ no ip address
+!
+interface GigabitEthernet3
+ no ip address
+!
+interface GigabitEthernet4
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet4.11
+ encapsulation dot1Q 11
+ ip address 192.168.11.14 255.255.255.240
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface GigabitEthernet4.22
+ encapsulation dot1Q 22
+ ip address 192.168.22.14 255.255.255.240
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface GigabitEthernet4.99
+ encapsulation dot1Q 99
+ ip address 192.168.99.14 255.255.255.240
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface GigabitEthernet5
+ ip address dhcp
+ ip nat outside
+ ip virtual-reassembly in
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip nat inside source list 1 interface GigabitEthernet5 overload
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+!
+!
+!
+access-list 1 permit 192.168.0.0 0.0.255.255
+!
